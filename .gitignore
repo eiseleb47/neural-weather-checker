@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Virtual environment
+.venv/
+
+# Raw webcam images (large, not tracked — regenerate with get_images.py)
+data/images/
+
+# Trained model weights (too large for git; use git-lfs or share separately)
+*.keras
+*.h5
