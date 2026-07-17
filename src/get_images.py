@@ -42,7 +42,7 @@ CAM = "wien"
 LAT, LON = 48.21, 16.37
 LOCAL_TZ = ZoneInfo("Europe/Vienna")
 
-START = datetime(2025, 6, 21)             # inclusive  (match your CSV range)
+START = datetime(2024, 6, 21)             # inclusive  (match your CSV range)
 END = datetime(2026, 6, 21)              # inclusive
 
 FRAME_MINUTES = [0]

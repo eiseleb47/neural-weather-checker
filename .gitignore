@@ -13,3 +13,5 @@ data/images/
 # Trained model weights (too large for git; use git-lfs or share separately)
 *.keras
 *.h5
+
+*.txt
