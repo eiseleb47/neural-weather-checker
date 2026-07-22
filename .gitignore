@@ -10,8 +10,14 @@ __pycache__/
 # Raw webcam images (large, not tracked — regenerate with get_images.py)
 data/images/
 
+# Precomputed transfer-learning embeddings (regenerate from the notebook)
+data/*.npz
+
 # Trained model weights (too large for git; use git-lfs or share separately)
 *.keras
 *.h5
 
 *.txt
+
+# Personal working checklist
+/TODO.md

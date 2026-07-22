@@ -60,6 +60,16 @@ epochs    = 50 (early stop fires around epoch 38)
 
 Best validation accuracy reached ~79% (val_loss ≈ 0.70). The trained model is saved to `best_weather_cnn.keras` (not tracked in git; too large — share via cloud storage or use git-lfs).
 
+## Transfer-learning model (second approach)
+
+`weather_modeling_transfer.ipynb` builds a second classifier via transfer learning, to compare against the from-scratch CNN.
+
+- **Backbone:** ImageNet-pretrained EfficientNetV2-B0 (`include_top=False`), used as a fixed feature extractor. A small head (`Dropout → Dense(8, softmax)`) maps its 1280-d embedding to the 8 classes.
+- **Same everything else** as the from-scratch model — `data/labels.csv`, the stratified split with `random_state=42` (so the *test* set is identical), class weights, and `IMG_H, IMG_W = 135, 240` — so the only variable is scratch-vs-transfer.
+- **Preprocessing differs:** EfficientNetV2 normalizes internally, so images are fed raw `[0, 255]` (no `/255`).
+- **Phase 1** freezes the backbone and precomputes each image's embedding once (cached to `data/*.npz`), then trains the head on the cached vectors — fast on CPU. **Phase 2** unfreezes the top backbone block(s) (BatchNorm kept frozen) and fine-tunes end-to-end at `lr=1e-5` with light augmentation.
+- Saved to `best_weather_transfer.keras`, with `Resizing` + normalization baked in, so it accepts a raw decoded frame at any resolution. Both models are scored against METAR in `compare_evaluation.ipynb` and logged live by `log_comparison.py`.
+
 ## Setup
 
 ```bash
@@ -74,7 +84,8 @@ pip install tensorflow pandas scikit-learn pillow requests astral matplotlib
 
 | File | Purpose |
 |---|---|
-| `weather_modeling.ipynb` | Data loading, model definition, training, evaluation |
+| `weather_modeling.ipynb` | Data loading, from-scratch CNN definition, training, evaluation |
+| `weather_modeling_transfer.ipynb` | Transfer-learning model (EfficientNetV2-B0): frozen-backbone embeddings + fine-tuning |
 | `get_images.py` | Scraper: downloads webcam frames and merges with METAR data |
 | `LOWW.csv` | METAR observations (training period) |
 | `LOWW_test.csv` | METAR observations (test period) |
